@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en-GB" id="top">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serene Skin Studio — Bespoke Facials &amp; Glass Skin Treatments · Horbury Bridge, Yorkshire</title>
+  <meta name="description" content="Qualified VTCT Skincare Specialist offering bespoke facials, glass skin treatments and rejuvenating facial massages at Sunday Studio, Horbury Bridge, WF4 5PB. Skincare specialist for Wakefield &amp; Yorkshire." />
+  <meta property="og:title" content="Serene Skin Studio — Skincare Specialist, Horbury Bridge" />
+  <meta property="og:description" content="Bespoke facials, glass skin treatments and facial massages, tailored to your skin. VTCT qualified. Private studio environment." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN — swap for a compiled build in production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:     '#FAF7F0',
+            alabaster: '#F3EEE3',
+            sand:      '#E9E1D2',
+            nude:      '#D9C9B4',
+            sage: {
+              100: '#E4E7D9',
+              200: '#CBD2BB',
+              300: '#A9B394',
+              500: '#77855D',
+              700: '#4B5A38',
+              800: '#3B4A2F',   /* logo forest green */
+              900: '#2C3823',
+            },
+            ink:   '#2A2E22',   /* warm green-charcoal, never pure black */
+            stone: '#5B5F4F',   /* body copy */
+            gold: {
+              300: '#DCC79A',
+              400: '#CBAE79',
+              500: '#B8985C',
+              600: '#9E813F',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans:  ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: { luxe: '0.32em' },
+        },
+      },
+    };
+  </script>
+
+  <!-- Flag JS availability before first paint so the preloader shows instantly -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* ————— Foundations ————— */
+    ::selection { background: #CBAE79; color: #2A2E22; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    :focus-visible { outline: 2px solid #B8985C; outline-offset: 3px; border-radius: 2px; }
+
+    /* ————— Preloader (only shown when JS is running) ————— */
+    #loader { display: none; }
+    html.js #loader { display: flex; }
+
+    /* ————— Sweeping button hover ————— */
+    .btn-sweep { position: relative; overflow: hidden; isolation: isolate; }
+    .btn-sweep > span { position: relative; z-index: 1; transition: color .55s cubic-bezier(.77,0,.18,1); }
+    .btn-sweep::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: var(--sweep, #2C3823);
+      transform: translateX(-102%) skewX(-8deg) scaleX(1.15); transform-origin: left;
+      transition: transform .55s cubic-bezier(.77,0,.18,1);
+    }
+    .btn-sweep:hover::before, .btn-sweep:focus-visible::before { transform: translateX(0) skewX(0) scaleX(1.15); }
+    .btn-sweep:hover .hover-cream, .btn-sweep:focus-visible .hover-cream { color: #FAF7F0; }
+    .btn-sweep:hover .hover-ink,   .btn-sweep:focus-visible .hover-ink   { color: #2A2E22; }
+
+    /* ————— Underline reveal links ————— */
+    .link-line { position: relative; }
+    .link-line::after {
+      content: ''; position: absolute; left: 0; bottom: -3px; height: 1px; width: 100%;
+      background: currentColor; transform: scaleX(0); transform-origin: right;
+      transition: transform .5s cubic-bezier(.77,0,.18,1);
+    }
+    .link-line:hover::after, .link-line:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+    /* ————— Header states ————— */
+    #site-header { transition: background-color .5s ease, box-shadow .5s ease, color .5s ease, backdrop-filter .5s ease; color: #FAF7F0; }
+    #site-header.scrolled {
+      color: #2A2E22;
+      background: rgba(250, 247, 240, .82);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: 0 1px 0 rgba(42, 46, 34, .07), 0 12px 32px -18px rgba(42, 46, 34, .18);
+    }
+    #site-header.scrolled .nav-cta { border-color: rgba(158,129,63,.55); }
+
+    /* ————— Hamburger ————— */
+    .burger span { display: block; width: 26px; height: 1.5px; background: currentColor; transition: transform .45s cubic-bezier(.77,0,.18,1), opacity .3s; }
+    .burger span + span { margin-top: 7px; }
+    .burger.open span:first-child { transform: translateY(4.25px) rotate(45deg); }
+    .burger.open span:last-child  { transform: translateY(-4.25px) rotate(-45deg); }
+
+    /* ————— Mobile menu ————— */
+    #mobile-menu { transform: translateX(100%); transition: transform .65s cubic-bezier(.77,0,.18,1); }
+    #mobile-menu.open { transform: translateX(0); }
+    #mobile-menu .m-link, #mobile-menu .m-foot { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    #mobile-menu.open .m-link, #mobile-menu.open .m-foot { opacity: 1; transform: translateY(0); }
+    #mobile-menu.open .m-link:nth-child(1) { transition-delay: .18s; }
+    #mobile-menu.open .m-link:nth-child(2) { transition-delay: .26s; }
+    #mobile-menu.open .m-link:nth-child(3) { transition-delay: .34s; }
+    #mobile-menu.open .m-link:nth-child(4) { transition-delay: .42s; }
+    #mobile-menu.open .m-link:nth-child(5) { transition-delay: .50s; }
+    #mobile-menu.open .m-foot { transition-delay: .62s; }
+
+    /* ————— Ken Burns ————— */
+    @keyframes kenburns {
+      from { transform: scale(1) translate(0, 0); }
+      to   { transform: scale(1.14) translate(-1.5%, -2%); }
+    }
+    .kenburns { animation: kenburns 26s ease-in-out infinite alternate; will-change: transform; }
+
+    /* ————— Marquee ticker ————— */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    /* ————— Service cards ————— */
+    .service-card { transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s ease; }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 40px 70px -30px rgba(59, 74, 47, .35), 0 0 0 1px rgba(203, 174, 121, .35);
+    }
+    .service-card img { transition: transform 1.4s cubic-bezier(.22,1,.36,1), filter 1.4s ease; }
+    .service-card:hover img { transform: scale(1.07); filter: saturate(1.05); }
+    .service-card .card-arrow { transition: transform .5s cubic-bezier(.22,1,.36,1); }
+    .service-card:hover .card-arrow { transform: translateX(8px); }
+
+    /* ————— Instagram grid ————— */
+    .ig-tile { position: relative; overflow: hidden; }
+    .ig-tile img { transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+    .ig-tile::after {
+      content: ''; position: absolute; inset: 0; background: rgba(59,74,47,.55);
+      opacity: 0; transition: opacity .5s ease;
+    }
+    .ig-tile svg { position: absolute; inset: 0; margin: auto; z-index: 1; opacity: 0; transform: scale(.7); transition: opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1); }
+    .ig-tile:hover img, .ig-tile:focus-visible img { transform: scale(1.08); }
+    .ig-tile:hover::after, .ig-tile:focus-visible::after { opacity: 1; }
+    .ig-tile:hover svg, .ig-tile:focus-visible svg { opacity: 1; transform: scale(1); }
+
+    /* ————— Scroll cue ————— */
+    @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+    .scroll-cue { animation: cue 2.2s cubic-bezier(.77,0,.18,1) infinite; }
+
+    /* ————— Reduced motion ————— */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .kenburns, .marquee-track, .scroll-cue { animation: none !important; }
+      .service-card, .service-card img, #mobile-menu { transition-duration: .01s !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-cream font-sans text-stone antialiased overflow-x-hidden">
+
+  <!-- ═══════════════ PRELOADER ═══════════════ -->
+  <div id="loader" class="fixed inset-0 z-[100] items-center justify-center bg-sage-800" aria-hidden="true">
+    <div class="text-center">
+      <p id="loader-mark" class="text-cream">
+        <span class="font-serif italic text-4xl md:text-5xl">Serene</span>
+        <span class="font-sans font-semibold text-3xl md:text-4xl tracking-tight">skin<span class="text-gold-400">.</span></span>
+      </p>
+      <p id="loader-sub" class="mt-3 text-[11px] tracking-luxe uppercase text-cream/60">Studio · Yorkshire</p>
+      <div class="mt-6 mx-auto h-px w-32 bg-cream/20 overflow-hidden">
+        <div id="loader-bar" class="h-full w-full bg-gold-400 origin-left scale-x-0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header id="site-header" class="fixed top-0 left-0 w-full z-50">
+    <div class="mx-auto max-w-[90rem] px-6 lg:px-12 h-20 md:h-24 flex items-center justify-between">
+      <!-- Wordmark (live-text recreation of logo.jpg) -->
+      <a href="#top" class="group flex flex-col leading-none" aria-label="Serene Skin Studio — home">
+        <span class="flex items-baseline gap-1.5">
+          <span class="font-serif italic text-[26px] md:text-[30px]">Serene</span>
+          <span class="font-sans font-semibold tracking-tight text-[21px] md:text-[24px]">skin<span class="text-gold-400">.</span></span>
+        </span>
+        <span class="self-end text-[9px] md:text-[10px] tracking-luxe uppercase opacity-70 -mt-0.5">Studio</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-10">
+        <a href="#treatments" class="link-line text-[12px] tracking-[0.22em] uppercase">Treatments</a>
+        <a href="#studio" class="link-line text-[12px] tracking-[0.22em] uppercase">The Studio</a>
+        <a href="#reviews" class="link-line text-[12px] tracking-[0.22em] uppercase">Reviews</a>
+        <a href="#contact" class="link-line text-[12px] tracking-[0.22em] uppercase">Contact</a>
+        <a href="#contact" class="nav-cta btn-sweep border border-gold-400/70 px-7 py-3 text-[12px] tracking-[0.22em] uppercase" style="--sweep:#B8985C;">
+          <span class="hover-ink">Book Now</span>
+        </a>
+      </nav>
+
+      <!-- Mobile burger -->
+      <button id="menu-toggle" class="burger lg:hidden p-2 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ MOBILE MENU ═══════════════ -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] lg:hidden bg-alabaster text-ink flex flex-col" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="flex items-center justify-between px-6 h-20">
+      <p class="flex items-baseline gap-1.5 leading-none">
+        <span class="font-serif italic text-2xl">Serene</span>
+        <span class="font-sans font-semibold tracking-tight text-xl">skin<span class="text-gold-500">.</span></span>
+      </p>
+      <button id="menu-close" class="burger open p-2 -mr-2 text-ink" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="flex-1 flex flex-col justify-center px-8 gap-2">
+      <a href="#top" class="m-link group flex items-baseline gap-4 py-3 border-b border-ink/10">
+        <span class="text-[11px] text-gold-600 tracking-luxe">01</span>
+        <span class="font-serif text-4xl group-hover:italic transition-all">Home</span>
+      </a>
+      <a href="#treatments" class="m-link group flex items-baseline gap-4 py-3 border-b border-ink/10">
+        <span class="text-[11px] text-gold-600 tracking-luxe">02</span>
+        <span class="font-serif text-4xl group-hover:italic transition-all">Treatments</span>
+      </a>
+      <a href="#studio" class="m-link group flex items-baseline gap-4 py-3 border-b border-ink/10">
+        <span class="text-[11px] text-gold-600 tracking-luxe">03</span>
+        <span class="font-serif text-4xl group-hover:italic transition-all">The Studio</span>
+      </a>
+      <a href="#reviews" class="m-link group flex items-baseline gap-4 py-3 border-b border-ink/10">
+        <span class="text-[11px] text-gold-600 tracking-luxe">04</span>
+        <span class="font-serif text-4xl group-hover:italic transition-all">Reviews</span>
+      </a>
+      <a href="#contact" class="m-link group flex items-baseline gap-4 py-3 border-b border-ink/10">
+        <span class="text-[11px] text-gold-600 tracking-luxe">05</span>
+        <span class="font-serif text-4xl group-hover:italic transition-all">Contact</span>
+      </a>
+    </nav>
+    <div class="m-foot px-8 pb-10 text-sm text-stone">
+      <p class="tracking-wide">Sunday Studio · Horbury Bridge · WF4 5PB</p>
+      <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="mt-2 inline-block link-line text-gold-600">@sereneskinstudio_yorkshire</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="relative h-[100svh] min-h-[620px] overflow-hidden" aria-label="Welcome">
+      <div id="hero-media" class="absolute inset-0">
+        <img
+          src="skincare-hero.png"
+          alt="Close-up of a woman with glowing skin receiving a gentle facial massage or skin treatment in a modern minimalist skincare studio"
+          class="kenburns h-full w-full object-cover"
+          fetchpriority="high" />
+        <div class="absolute inset-0 bg-gradient-to-t from-sage-900/80 via-sage-900/35 to-sage-900/25"></div>
+      </div>
+
+      <div id="hero-content" class="relative z-10 h-full flex flex-col justify-end pb-28 md:pb-32 px-6 lg:px-12 max-w-[90rem] mx-auto">
+        <p class="hero-el text-[11px] md:text-[12px] tracking-luxe uppercase text-gold-300 mb-6">
+          Sunday Studio · Horbury Bridge, Yorkshire
+        </p>
+        <h1 class="font-serif text-cream text-[13vw] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[7.5rem] max-w-5xl">
+          <span class="block overflow-hidden"><span class="hero-line block">The art of</span></span>
+          <span class="block overflow-hidden"><span class="hero-line block italic text-nude">luminous skin.</span></span>
+        </h1>
+        <p class="hero-el mt-8 max-w-xl text-cream/85 text-base md:text-lg font-light leading-relaxed">
+          Qualified VTCT Skincare Specialist offering bespoke facials, glass&nbsp;skin treatments and rejuvenating facial massages — tailored entirely to your skin.
+        </p>
+        <div class="hero-el mt-10 flex flex-wrap items-center gap-6">
+          <a href="#contact" class="btn-sweep bg-gold-500 text-ink px-9 py-4 text-[12px] tracking-[0.22em] uppercase font-medium" style="--sweep:#FAF7F0;">
+            <span>Book an Appointment</span>
+          </a>
+          <a href="#treatments" class="link-line text-cream text-[12px] tracking-[0.22em] uppercase pb-1">
+            Explore Treatments <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-el absolute bottom-0 right-8 lg:right-12 z-10 hidden md:flex flex-col items-center gap-3 pb-6" aria-hidden="true">
+        <span class="text-[10px] tracking-luxe uppercase text-cream/60 [writing-mode:vertical-rl]">Scroll</span>
+        <span class="scroll-cue block w-px h-14 bg-gold-300/80"></span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TRUST TICKER ═══════════════ -->
+    <section class="marquee relative bg-alabaster border-y border-ink/5 py-5 overflow-hidden" aria-label="Why clients trust us">
+      <div class="marquee-track" aria-hidden="false">
+        <ul class="flex items-center shrink-0">
+          <li class="flex items-center text-[11px] md:text-[12px] tracking-luxe uppercase text-ink/80 whitespace-nowrap px-8">VTCT Qualified Specialist <span class="text-gold-500 pl-16" aria-hidden="true">✦</span></li>
+          <li class="flex items-center text-[11px] md:text-[12px] tracking-luxe uppercase text-ink/80 whitespace-nowrap px-8">Bespoke Treatments <span class="text-gold-500 pl-16" aria-hidden="true">✦</span></li>
+          <li class="flex items-center text-[11px] md:text-[12px] tracking-luxe uppercase text-ink/80 whitespace-nowrap px-8">Private Studio Environment <span class="text-gold-500 pl-16" aria-hidden="true">✦</span></li>
+          <li class="flex items-center text-[11px] md:text-[12px] tracking-luxe uppercase text-ink/80 whitespace-nowrap px-8">Horbury Bridge · Yorkshire <span class="text-gold-500 pl-16" aria-hidden="true">✦</span></li>
+        </ul>
+        <ul class="flex items-center shrink-0" aria-hidden="true">
+          <li class="flex items-center text-[11px] md:text-[12px] tracking-luxe uppercase text-ink/80 whitespace-nowrap px-8">VTCT Qualified Specialist <span class="text-gold-500 pl-16">✦</span></li>
+          <li class="flex items-center text-[11px] md:text-[12px] tracking-luxe uppercase text-ink/80 whitespace-nowrap px-8">Bespoke Treatments <span class="text-gold-500 pl-16">✦</span></li>
+          <li class="flex items-center text-[11px] md:text-[12px] tracking-luxe uppercase text-ink/80 whitespace-nowrap px-8">Private Studio Environment <span class="text-gold-500 pl-16">✦</span></li>
+          <li class="flex items-center text-[11px] md:text-[12px] tracking-luxe uppercase text-ink/80 whitespace-nowrap px-8">Horbury Bridge · Yorkshire <span class="text-gold-500 pl-16">✦</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TREATMENTS ═══════════════ -->
+    <section id="treatments" class="relative py-28 md:py-40 px-6 lg:px-12 max-w-[90rem] mx-auto" aria-labelledby="treatments-heading">
+      <div class="max-w-2xl" data-reveal>
+        <p class="text-[11px] tracking-luxe uppercase text-gold-600 mb-5">The Treatment Menu</p>
+        <h2 id="treatments-heading" class="font-serif text-ink text-5xl md:text-6xl leading-[1.05]">
+          Rituals for every <span class="italic text-sage-700">skin story</span>
+        </h2>
+        <p class="mt-6 text-lg font-light leading-relaxed">
+          No off-the-shelf packages. Every appointment begins with your skin — its needs, its history, its goals — and is composed around it.
+        </p>
+      </div>
+
+      <div class="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-16 md:gap-y-0" data-reveal-group>
+        <!-- 01 · Bespoke Facials -->
+        <article class="service-card group md:col-span-7 bg-cream rounded-sm" data-reveal-child>
+          <a href="#contact" class="block" aria-label="Bespoke Facials — enquire">
+            <div class="overflow-hidden rounded-sm aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80"
+                   alt="A calming bespoke facial treatment in progress" loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div class="pt-7 pb-4 pr-4">
+              <p class="text-[11px] tracking-luxe uppercase text-gold-600">01 — Signature Ritual · 60 min</p>
+              <h3 class="mt-3 font-serif text-3xl md:text-4xl text-ink group-hover:text-sage-800 transition-colors">Bespoke Facials</h3>
+              <p class="mt-4 max-w-md font-light leading-relaxed">Custom-designed facials created around your individual skin type, concerns and personal goals — never a set menu.</p>
+              <p class="mt-5 text-[12px] tracking-[0.22em] uppercase text-ink/80">Enquire <span class="card-arrow inline-block text-gold-500" aria-hidden="true">→</span></p>
+            </div>
+          </a>
+        </article>
+
+        <!-- 02 · Glass Skin -->
+        <article class="service-card group md:col-span-5 md:mt-32 bg-cream rounded-sm" data-reveal-child>
+          <a href="#contact" class="block" aria-label="Glass Skin Treatments — enquire">
+            <div class="overflow-hidden rounded-sm aspect-[3/4]">
+              <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80"
+                   alt="Dewy, luminous glass-skin finish after deep hydration" loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div class="pt-7 pb-4 pr-4">
+              <p class="text-[11px] tracking-luxe uppercase text-gold-600">02 — Deep Hydration · 75 min</p>
+              <h3 class="mt-3 font-serif text-3xl md:text-4xl text-ink group-hover:text-sage-800 transition-colors">Glass Skin Treatments</h3>
+              <p class="mt-4 max-w-md font-light leading-relaxed">A multi-step ritual of deep hydration and texture smoothing, layered to a luminous, dewy, lit-from-within finish.</p>
+              <p class="mt-5 text-[12px] tracking-[0.22em] uppercase text-ink/80">Enquire <span class="card-arrow inline-block text-gold-500" aria-hidden="true">→</span></p>
+            </div>
+          </a>
+        </article>
+
+        <!-- 03 · Facial Massages -->
+        <article class="service-card group md:col-span-5 md:-mt-10 bg-cream rounded-sm" data-reveal-child>
+          <a href="#contact" class="block" aria-label="Facial Massages — enquire">
+            <div class="overflow-hidden rounded-sm aspect-[3/4]">
+              <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80"
+                   alt="Relaxing facial massage in a serene treatment room" loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div class="pt-7 pb-4 pr-4">
+              <p class="text-[11px] tracking-luxe uppercase text-gold-600">03 — Lymphatic &amp; Sculpting · 45 min</p>
+              <h3 class="mt-3 font-serif text-3xl md:text-4xl text-ink group-hover:text-sage-800 transition-colors">Facial Massages</h3>
+              <p class="mt-4 max-w-md font-light leading-relaxed">Specialised techniques to boost circulation, encourage lymphatic drainage and melt away facial tension.</p>
+              <p class="mt-5 text-[12px] tracking-[0.22em] uppercase text-ink/80">Enquire <span class="card-arrow inline-block text-gold-500" aria-hidden="true">→</span></p>
+            </div>
+          </a>
+        </article>
+
+        <!-- 04 · Consultations -->
+        <article class="service-card group md:col-span-7 md:mt-24 bg-cream rounded-sm" data-reveal-child>
+          <a href="#contact" class="block" aria-label="Skincare Consultations — enquire">
+            <div class="overflow-hidden rounded-sm aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1400&q=80"
+                   alt="Botanical skincare preparations used during a consultation" loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div class="pt-7 pb-4 pr-4">
+              <p class="text-[11px] tracking-luxe uppercase text-gold-600">04 — Analysis &amp; Advice · 30 min</p>
+              <h3 class="mt-3 font-serif text-3xl md:text-4xl text-ink group-hover:text-sage-800 transition-colors">Skincare Consultations</h3>
+              <p class="mt-4 max-w-md font-light leading-relaxed">Professional skin analysis with honest, tailored advice — the foundation of an effective home routine.</p>
+              <p class="mt-5 text-[12px] tracking-[0.22em] uppercase text-ink/80">Enquire <span class="card-arrow inline-block text-gold-500" aria-hidden="true">→</span></p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PHILOSOPHY QUOTE ═══════════════ -->
+    <section class="bg-sage-800 text-cream py-24 md:py-32 px-6" aria-label="Our philosophy">
+      <figure class="max-w-4xl mx-auto text-center" data-reveal>
+        <span class="block font-serif text-gold-300 text-7xl leading-none mb-2" aria-hidden="true">“</span>
+        <blockquote class="font-serif italic text-3xl md:text-5xl leading-snug">
+          Skincare should feel like a ritual, not a routine — an hour that belongs entirely to you.
+        </blockquote>
+        <figcaption class="mt-8 text-[11px] tracking-luxe uppercase text-cream/60">Serene Skin Studio · Philosophy</figcaption>
+      </figure>
+    </section>
+
+    <!-- ═══════════════ THE STUDIO ═══════════════ -->
+    <section id="studio" class="py-28 md:py-40 px-6 lg:px-12 max-w-[90rem] mx-auto" aria-labelledby="studio-heading">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+        <!-- Image with editorial gold frame -->
+        <div class="relative" data-reveal>
+          <div class="absolute -top-5 -left-5 md:-top-8 md:-left-8 w-full h-full border border-gold-400/50 rounded-sm" aria-hidden="true"></div>
+          <div class="overflow-hidden rounded-sm aspect-[4/5]">
+            <img id="studio-img"
+                 src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=1400&q=80"
+                 alt="Candlelit, serene interior of the private Sunday Studio treatment space"
+                 loading="lazy" class="h-full w-full object-cover scale-110" />
+          </div>
+          <p class="absolute bottom-6 -right-3 md:-right-6 bg-cream border border-gold-400/40 px-6 py-4 shadow-xl rounded-sm">
+            <span class="block font-serif italic text-2xl text-ink">Sunday Studio</span>
+            <span class="block mt-1 text-[10px] tracking-luxe uppercase text-stone">Horbury Bridge · WF4 5PB</span>
+          </p>
+        </div>
+
+        <!-- Copy -->
+        <div data-reveal-group>
+          <p class="text-[11px] tracking-luxe uppercase text-gold-600 mb-5" data-reveal-child>The Studio</p>
+          <h2 id="studio-heading" class="font-serif text-ink text-5xl md:text-6xl leading-[1.05]" data-reveal-child>
+            A private sanctuary, <span class="italic text-sage-700">tailored to you</span>
+          </h2>
+          <p class="mt-7 text-lg font-light leading-relaxed" data-reveal-child>
+            Tucked inside Sunday Studio at Horbury Bridge, Serene Skin Studio is a one-to-one space — no waiting rooms, no rush, no interruptions. Just you, calm surroundings, and treatments composed entirely around your skin.
+          </p>
+          <p class="mt-5 text-lg font-light leading-relaxed" data-reveal-child>
+            Led by a qualified VTCT Skincare Specialist, every appointment pairs certified expertise and meticulous hygiene standards with a genuinely personal, unhurried approach.
+          </p>
+          <ul class="mt-9 space-y-4" data-reveal-child>
+            <li class="flex items-start gap-4">
+              <span class="text-gold-500 mt-0.5" aria-hidden="true">✦</span>
+              <span><strong class="font-medium text-ink">VTCT certified</strong> — professional training, safety and hygiene you can trust.</span>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="text-gold-500 mt-0.5" aria-hidden="true">✦</span>
+              <span><strong class="font-medium text-ink">Bespoke, never off-the-shelf</strong> — each ritual is designed for your skin on the day.</span>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="text-gold-500 mt-0.5" aria-hidden="true">✦</span>
+              <span><strong class="font-medium text-ink">Completely private</strong> — a serene, exclusive studio environment.</span>
+            </li>
+          </ul>
+          <a href="#contact" class="btn-sweep inline-block mt-11 border border-sage-800 text-ink px-9 py-4 text-[12px] tracking-[0.22em] uppercase" style="--sweep:#3B4A2F;" data-reveal-child>
+            <span class="hover-cream">Begin Your Consultation</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ REVIEWS ═══════════════ -->
+    <section id="reviews" class="py-28 md:py-40 px-6 lg:px-12 max-w-[90rem] mx-auto" aria-labelledby="reviews-heading">
+      <div class="max-w-2xl" data-reveal>
+        <p class="text-[11px] tracking-luxe uppercase text-gold-600 mb-5">Kind Words</p>
+        <h2 id="reviews-heading" class="font-serif text-ink text-5xl md:text-6xl leading-[1.05]">
+          Loved by <span class="italic text-sage-700">radiant clients</span>
+        </h2>
+        <p class="mt-6 text-lg font-light leading-relaxed">
+          Every ritual is personal — and so is every review. A few kind words from the treatment bed.
+        </p>
+      </div>
+
+      <div class="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10" data-reveal-group>
+        <figure class="bg-alabaster border border-gold-400/30 rounded-sm p-8 md:p-10 flex flex-col" data-reveal-child>
+          <p class="text-gold-500 tracking-[0.35em] text-sm" aria-label="Rated 5 out of 5">✦✦✦✦✦</p>
+          <blockquote class="mt-6 font-serif italic text-xl md:text-2xl text-ink leading-snug flex-1">
+            “The most relaxing hour I've had in years. My skin has honestly never looked better — still glowing days later.”
+          </blockquote>
+          <figcaption class="mt-8 pt-6 border-t border-ink/10">
+            <span class="block font-medium text-ink text-sm tracking-wide">Emma R.</span>
+            <span class="block mt-1 text-[10px] tracking-luxe uppercase text-stone">Bespoke Facial</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-alabaster border border-gold-400/30 rounded-sm p-8 md:p-10 flex flex-col md:mt-12" data-reveal-child>
+          <p class="text-gold-500 tracking-[0.35em] text-sm" aria-label="Rated 5 out of 5">✦✦✦✦✦</p>
+          <blockquote class="mt-6 font-serif italic text-xl md:text-2xl text-ink leading-snug flex-1">
+            “I booked the glass skin treatment before a wedding and the compliments haven't stopped. Dewy, smooth, luminous — exactly as promised.”
+          </blockquote>
+          <figcaption class="mt-8 pt-6 border-t border-ink/10">
+            <span class="block font-medium text-ink text-sm tracking-wide">Sophie W.</span>
+            <span class="block mt-1 text-[10px] tracking-luxe uppercase text-stone">Glass Skin Treatment</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-alabaster border border-gold-400/30 rounded-sm p-8 md:p-10 flex flex-col md:mt-24" data-reveal-child>
+          <p class="text-gold-500 tracking-[0.35em] text-sm" aria-label="Rated 5 out of 5">✦✦✦✦✦</p>
+          <blockquote class="mt-6 font-serif italic text-xl md:text-2xl text-ink leading-snug flex-1">
+            “Everything felt properly tailored — my skin was analysed before anything was recommended. The facial massage was pure bliss.”
+          </blockquote>
+          <figcaption class="mt-8 pt-6 border-t border-ink/10">
+            <span class="block font-medium text-ink text-sm tracking-wide">Charlotte H.</span>
+            <span class="block mt-1 text-[10px] tracking-luxe uppercase text-stone">Facial Massage</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="mt-14 md:mt-16" data-reveal>
+        <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="link-line text-ink text-[12px] tracking-[0.22em] uppercase pb-1">
+          More kind words on Instagram <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT / BOOKING ═══════════════ -->
+    <section id="contact" class="relative bg-alabaster border-t border-ink/5 py-28 md:py-36 px-6 lg:px-12" aria-labelledby="contact-heading">
+      <div class="max-w-3xl mx-auto text-center" data-reveal>
+        <p class="text-[11px] tracking-luxe uppercase text-gold-600 mb-5">Bookings &amp; Enquiries</p>
+        <h2 id="contact-heading" class="font-serif text-ink text-5xl md:text-7xl leading-[1.02]">
+          Begin your <span class="italic text-sage-700">skin journey</span>
+        </h2>
+        <p class="mt-7 text-lg font-light leading-relaxed max-w-xl mx-auto">
+          Appointments are arranged personally, by message — tell us a little about your skin and we'll recommend the right ritual for you.
+        </p>
+        <div class="mt-11 flex flex-wrap justify-center items-center gap-6">
+          <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener"
+             class="btn-sweep bg-sage-800 text-cream px-10 py-4 text-[12px] tracking-[0.22em] uppercase font-medium" style="--sweep:#B8985C;">
+            <span class="hover-ink">DM to Enquire</span>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Sunday+Studio+Horbury+Bridge+WF4+5PB" target="_blank" rel="noopener"
+             class="link-line text-ink text-[12px] tracking-[0.22em] uppercase pb-1">
+            Sunday Studio, Horbury Bridge, WF4 5PB <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Instagram grid -->
+      <div class="mt-24 max-w-6xl mx-auto" data-reveal>
+        <div class="flex items-end justify-between mb-8 px-1">
+          <div>
+            <p class="text-[11px] tracking-luxe uppercase text-gold-600 mb-2">Follow Along</p>
+            <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="link-line font-serif italic text-2xl md:text-3xl text-ink">
+              @sereneskinstudio_yorkshire
+            </a>
+          </div>
+          <p class="hidden md:block text-sm font-light text-stone">460+ followers · Yorkshire</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4" data-reveal-group>
+          <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="ig-tile aspect-square rounded-sm" aria-label="View on Instagram" data-reveal-child>
+            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=80" alt="Curated skincare bottles and serums" loading="lazy" class="h-full w-full object-cover" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FAF7F0" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#FAF7F0"/></svg>
+          </a>
+          <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="ig-tile aspect-square rounded-sm" aria-label="View on Instagram" data-reveal-child>
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80" alt="Spa towels and orchid in the treatment space" loading="lazy" class="h-full w-full object-cover" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FAF7F0" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#FAF7F0"/></svg>
+          </a>
+          <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="ig-tile aspect-square rounded-sm" aria-label="View on Instagram" data-reveal-child>
+            <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=700&q=80" alt="Relaxing facial massage moment" loading="lazy" class="h-full w-full object-cover" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FAF7F0" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#FAF7F0"/></svg>
+          </a>
+          <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="ig-tile aspect-square rounded-sm" aria-label="View on Instagram" data-reveal-child>
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80" alt="Facial mask being applied" loading="lazy" class="h-full w-full object-cover" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FAF7F0" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#FAF7F0"/></svg>
+          </a>
+          <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="ig-tile aspect-square rounded-sm" aria-label="View on Instagram" data-reveal-child>
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80" alt="Calm, minimal studio interior" loading="lazy" class="h-full w-full object-cover" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FAF7F0" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#FAF7F0"/></svg>
+          </a>
+          <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="ig-tile aspect-square rounded-sm" aria-label="View on Instagram" data-reveal-child>
+            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=700&q=80" alt="Skincare textures and botanicals" loading="lazy" class="h-full w-full object-cover" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FAF7F0" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#FAF7F0"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="bg-sage-900 text-cream/80" role="contentinfo">
+    <div class="max-w-[90rem] mx-auto px-6 lg:px-12 py-16 md:py-20 grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div>
+        <div class="flex items-center gap-4">
+          <img src="logo.jpg" alt="Serene Skin Studio logo" class="h-14 w-14 rounded-md object-cover ring-1 ring-cream/15" />
+          <p class="flex flex-col leading-none text-cream">
+            <span class="flex items-baseline gap-1.5">
+              <span class="font-serif italic text-2xl">Serene</span>
+              <span class="font-sans font-semibold tracking-tight text-xl">skin<span class="text-gold-400">.</span></span>
+            </span>
+            <span class="self-start mt-1 text-[9px] tracking-luxe uppercase text-cream/60">Studio</span>
+          </p>
+        </div>
+        <p class="mt-6 max-w-xs font-light text-sm leading-relaxed">
+          Bespoke facials, glass skin treatments and facial massages — tailored to your skin, in a private Yorkshire studio.
+        </p>
+      </div>
+      <nav aria-label="Footer" class="md:justify-self-center">
+        <p class="text-[11px] tracking-luxe uppercase text-gold-400 mb-5">Explore</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#treatments" class="link-line">Treatments</a></li>
+          <li><a href="#studio" class="link-line">The Studio</a></li>
+          <li><a href="#reviews" class="link-line">Reviews</a></li>
+          <li><a href="#contact" class="link-line">Bookings &amp; Enquiries</a></li>
+        </ul>
+      </nav>
+      <div class="md:justify-self-end">
+        <p class="text-[11px] tracking-luxe uppercase text-gold-400 mb-5">Visit</p>
+        <address class="not-italic text-sm font-light leading-relaxed">
+          Sunday Studio<br />Horbury Bridge, WF4 5PB<br />Yorkshire, United Kingdom
+        </address>
+        <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="link-line inline-block mt-5 text-sm text-gold-300">
+          @sereneskinstudio_yorkshire
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-cream/10">
+      <div class="max-w-[90rem] mx-auto px-6 lg:px-12 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] tracking-[0.18em] uppercase text-cream/45">
+        <p>© <span id="year">2026</span> Serene Skin Studio · Horbury Bridge, Yorkshire</p>
+        <p>VTCT Qualified Skincare Specialist</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Structured data for local SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Serene Skin Studio",
+    "description": "Qualified VTCT Skincare Specialist offering bespoke facials, glass skin treatments and rejuvenating facial massages.",
+    "address": { "@type": "PostalAddress", "streetAddress": "Sunday Studio, Horbury Bridge", "postalCode": "WF4 5PB", "addressRegion": "West Yorkshire", "addressCountry": "GB" },
+    "areaServed": ["Horbury Bridge", "Wakefield", "Yorkshire"],
+    "sameAs": ["https://instagram.com/sereneskinstudio_yorkshire"]
+  }
+  </script>
+
+  <!-- ═══════════════ MOTION ═══════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasGsap = typeof gsap !== 'undefined';
+      var header  = document.getElementById('site-header');
+      var loader  = document.getElementById('loader');
+
+      /* ————— Footer year ————— */
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ————— Anchor navigation (offset for fixed header) ————— */
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var target = document.querySelector(a.getAttribute('href'));
+          if (!target) return;
+          e.preventDefault();
+          closeMenu();
+          target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        });
+      });
+
+      /* ————— Header frosted-glass state ————— */
+      function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 40);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ————— Mobile menu ————— */
+      var menu   = document.getElementById('mobile-menu');
+      var toggle = document.getElementById('menu-toggle');
+      var close  = document.getElementById('menu-close');
+
+      function openMenu() {
+        menu.classList.add('open');
+        toggle.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMenu() {
+        if (!menu.classList.contains('open')) return;
+        menu.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        if (lenis) lenis.start();
+      }
+      toggle.addEventListener('click', function () { menu.classList.contains('open') ? closeMenu() : openMenu(); });
+      close.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+
+      /* ————— Loader failsafe: never trap the page ————— */
+      setTimeout(function () { if (loader) loader.style.display = 'none'; }, 4500);
+
+      /* ————— Animations ————— */
+      if (!hasGsap || reduced) {
+        if (loader) loader.style.display = 'none';
+        return; // content is fully visible without GSAP
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+      if (lenis) {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      /* Initial hidden states (set via JS so no-JS visitors see everything) */
+      gsap.set('.hero-line', { yPercent: 110 });
+      gsap.set('.hero-el',   { autoAlpha: 0, y: 30 });
+      gsap.set('#loader-bar',{ scaleX: 0 });
+
+      /* Intro: loader → curtain lift → hero cascade */
+      var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      intro
+        .from('#loader-mark', { autoAlpha: 0, y: 24, duration: .8 })
+        .from('#loader-sub',  { autoAlpha: 0, letterSpacing: '0.6em', duration: .7 }, '-=.45')
+        .to('#loader-bar',    { scaleX: 1, duration: .9, ease: 'power2.inOut' }, '-=.3')
+        .to(loader,           { yPercent: -100, duration: 1, ease: 'power4.inOut' }, '+=.15')
+        .set(loader,          { display: 'none' })
+        .from('#hero-media img', { scale: 1.25, duration: 2.2, ease: 'power2.out' }, '-=1.05')
+        .to('.hero-line', { yPercent: 0, duration: 1.2, stagger: .16, ease: 'power4.out' }, '-=1.9')
+        .to('.hero-el',   { autoAlpha: 1, y: 0, duration: 1, stagger: .14 }, '-=.9');
+
+      /* Hero parallax on scroll */
+      gsap.to('#hero-content', {
+        yPercent: -14, autoAlpha: 0, ease: 'none',
+        scrollTrigger: { trigger: '#hero-media', start: 'top top', end: 'bottom top', scrub: true }
+      });
+      gsap.to('#hero-media img', {
+        yPercent: 10, ease: 'none',
+        scrollTrigger: { trigger: '#hero-media', start: 'top top', end: 'bottom top', scrub: true }
+      });
+
+      /* Generic fade-up reveals */
+      gsap.utils.toArray('[data-reveal]').forEach(function (el) {
+        gsap.from(el, {
+          autoAlpha: 0, y: 48, duration: 1.1, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 82%' }
+        });
+      });
+
+      /* Staggered group reveals (service cards, studio copy, IG grid) */
+      gsap.utils.toArray('[data-reveal-group]').forEach(function (group) {
+        var children = group.querySelectorAll('[data-reveal-child]');
+        gsap.from(children, {
+          autoAlpha: 0, y: 56, duration: 1.1, stagger: .14, ease: 'power3.out',
+          scrollTrigger: { trigger: group, start: 'top 80%' }
+        });
+      });
+
+      /* Studio image: slow parallax de-zoom */
+      gsap.to('#studio-img', {
+        scale: 1, ease: 'none',
+        scrollTrigger: { trigger: '#studio-img', start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    })();
+  </script>
+</body>
+</html>
