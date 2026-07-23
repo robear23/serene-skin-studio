@@ -498,11 +498,7 @@
         </figure>
       </div>
 
-      <div class="mt-14 md:mt-16" data-reveal>
-        <a href="https://instagram.com/sereneskinstudio_yorkshire" target="_blank" rel="noopener" class="link-line text-ink text-[12px] tracking-[0.22em] uppercase pb-1">
-          More kind words on Instagram <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+
     </section>
 
     <!-- ═══════════════ CONTACT / BOOKING ═══════════════ -->
@@ -675,7 +671,6 @@
         toggle.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
-        if (lenis) lenis.start();
       }
       toggle.addEventListener('click', function () { menu.classList.contains('open') ? closeMenu() : openMenu(); });
       close.addEventListener('click', closeMenu);
@@ -691,10 +686,6 @@
       }
 
       gsap.registerPlugin(ScrollTrigger);
-      if (lenis) {
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.lagSmoothing(0);
-      }
 
       /* Initial hidden states (set via JS so no-JS visitors see everything) */
       gsap.set('.hero-line', { yPercent: 110 });
